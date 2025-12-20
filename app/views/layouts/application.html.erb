@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Brick & Sip" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Google Fonts - Poppins %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+    <%# Tailwind CSS CDN %>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: '#0C1323',
+              text: '#F5FBF9',
+              accent: '#6F0C1D',
+              gold: '#F5CD49',
+              danger: '#E5202C',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      body { font-weight: 300; font-size: 1.75rem; }
+      .font-medium { font-weight: 500; }
+      .font-light { font-weight: 300; }
+      html { scroll-behavior: smooth; }
+      section[id] { scroll-margin-top: 6rem; }
+      details summary .plus-icon { transition: transform 0.3s ease; display: inline-block; }
+      details[open] summary .plus-icon { transform: rotate(45deg); }
+      details .dropdown-content {
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+      }
+      details:not([open]) .dropdown-content {
+        max-height: 0;
+        opacity: 0;
+      }
+      details[open] .dropdown-content {
+        max-height: 1000px;
+        opacity: 1;
+      }
+    </style>
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const detailsElements = document.querySelectorAll('details');
+        
+        detailsElements.forEach(details => {
+          const content = details.querySelector('.dropdown-content');
+          
+          if (!content) return;
+          
+          // Set initial state
+          if (details.open) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+          } else {
+            content.style.maxHeight = '0';
+          }
+          
+          details.addEventListener('toggle', function() {
+            if (details.open) {
+              // Opening - set to scrollHeight for smooth expansion
+              content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+              // Closing - set to 0 for smooth collapse
+              content.style.maxHeight = '0';
+            }
+          });
+        });
+      });
+    </script>
+  </head>
+
+  <body class="bg-bg text-text font-sans font-light min-h-screen flex flex-col">
+    <nav class="absolute top-0 left-0 right-0 z-50 bg-transparent">
+      <div class="container mx-auto px-8 md:px-12 py-10 flex justify-between items-center">
+        <%= link_to root_path, class: "flex items-center" do %>
+          <span class="font-medium text-2xl md:text-3xl">Brick & Sip</span>
+        <% end %>
+        <div class="flex gap-10">
+          <%= link_to "Host an Event", root_path(anchor: "host-an-event"), class: "text-text hover:text-accent transition-colors text-xl" %>
+          <%= link_to "Contact", contact_path, class: "text-text hover:text-accent transition-colors text-xl" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-1">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-text/10 mt-auto">
+      <div class="container mx-auto px-8 md:px-12 py-[25px]">
+        <div class="flex flex-row justify-between items-center">
+          <a href="https://www.instagram.com/brickandsip.mtl/" target="_blank" class="text-text hover:text-accent transition-colors text-xl">Instagram</a>
+          <div class="text-text/70 text-lg">
+            Brick & Sip 2025 ©
+          </div>
+          <a href="https://www.facebook.com/profile.php?id=61582353837308" target="_blank" class="text-text hover:text-accent transition-colors text-xl">Facebook</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

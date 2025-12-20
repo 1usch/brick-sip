@@ -1,0 +1,4 @@
+{"sessionId":"debug-session","runId":"run2","hypothesisId":"F","location":"pages_controller.rb:14","message":"Loading events from spreadsheet","data":{"spreadsheet_path":"/mnt/c/Users/Luschito/.cursor/projects/Brick \u0026 Sip/config/website_events_spreadsheet.xlsx","file_exists":true},"timestamp":1766253941238.174}
+{"sessionId":"debug-session","runId":"run2","hypothesisId":"F","location":"pages_controller.rb:47","message":"Opening spreadsheet with Roo","data":{},"timestamp":1766253941242.87}
+{"sessionId":"debug-session","runId":"run2","hypothesisId":"F","location":"pages_controller.rb:54","message":"Spreadsheet opened, processing rows","data":{"last_row":5},"timestamp":1766253941346.501}
+{"sessionId":"debug-session","runId":"run2","hypothesisId":"F","location":"pages_controller.rb:71","message":"Successfully loaded events","data":{"event_count":4},"timestamp":1766253941348.3816}

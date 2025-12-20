@@ -1,0 +1,19 @@
+current directory: /home/luschito/projects/brick-sip/vendor/bundle/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+/home/luschito/.rbenv/versions/3.2.2/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/luschito/projects/brick-sip/vendor/bundle/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20251220-8695-2h1xqz sitelibdir\=./.gem.20251220-8695-2h1xqz clean
+
+current directory: /home/luschito/projects/brick-sip/vendor/bundle/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20251220-8695-2h1xqz sitelibdir\=./.gem.20251220-8695-2h1xqz
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.so
+
+current directory: /home/luschito/projects/brick-sip/vendor/bundle/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20251220-8695-2h1xqz sitelibdir\=./.gem.20251220-8695-2h1xqz install
+/usr/bin/install -c -m 0755 debug.so ./.gem.20251220-8695-2h1xqz/debug
+
+current directory: /home/luschito/projects/brick-sip/vendor/bundle/ruby/3.2.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20251220-8695-2h1xqz sitelibdir\=./.gem.20251220-8695-2h1xqz clean
