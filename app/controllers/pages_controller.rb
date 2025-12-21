@@ -29,12 +29,19 @@ class PagesController < ApplicationController
         row = sheet.row(row_num)
         next if row.all?(&:nil?) # Skip empty rows
         
+        is_announced = row[1]&.to_s&.strip&.upcase == 'TRUE'
         @events << {
-          'month' => row[0]&.to_s&.strip,
-          'announced' => row[1]&.to_s&.strip&.downcase == 'true',
-          'image' => row[2]&.to_s&.strip,
+          'event_id' => row[0]&.to_s&.strip,
+          'announced' => is_announced,
+          'event_title' => row[2]&.to_s&.strip,
           'description' => row[3]&.to_s&.strip,
-          'stripe_link' => row[4]&.to_s&.strip
+          'image' => row[4]&.to_s&.strip,
+          'stripe_link' => row[5]&.to_s&.strip,
+          'date_display' => row[6]&.to_s&.strip,
+          'time_display' => row[7]&.to_s&.strip,
+          'location_display' => row[8]&.to_s&.strip,
+          # Keep 'month' for backward compatibility with view - only use event_title if announced
+          'month' => is_announced ? (row[2]&.to_s&.strip || 'Event') : 'Event'
         }
       end
     rescue StandardError => e

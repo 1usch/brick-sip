@@ -21,7 +21,7 @@
 
 <%# Next Events Section %>
 <section id="next-events" class="bg-text pt-24 pb-24">
-  <div class="container mx-auto px-8 md:px-12 lg:px-[150px]">
+  <div class="container mx-auto px-[24px] md:px-[36px] lg:px-[112.5px]">
     <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-8 text-center text-bg">Next Events</h2>
     <div class="mb-12 text-center">
       <p class="text-bg/70 text-xl md:text-2xl inline-flex items-center gap-4">
@@ -68,28 +68,50 @@
                 <% end %>
               </div>
               <div class="flex-1 text-bg/90 text-xl md:text-2xl leading-relaxed break-words overflow-wrap-anywhere">
-                <% if event['description'].present? %>
-                  <% raw_description = event['description'] %>
-                  <% # Split on first line break, <br>, or </p> tag %>
-                  <% parts = raw_description.split(/(?:\n|<br\s*\/?>|<\/p>)/i, 2) %>
-                  <% if parts.length > 1 && parts[0].strip.present? %>
-                    <% first_line = sanitize(parts[0].strip, tags: %w[b strong i em], attributes: []) %>
-                    <% rest = sanitize(parts[1].strip, tags: %w[b strong i em br p], attributes: []) %>
-                    <h3 class="font-medium text-2xl md:text-3xl mb-4 text-bg"><%= first_line.html_safe %></h3>
-                    <div class="mt-4"><%= rest.html_safe %></div>
-                  <% else %>
-                    <% # Try splitting on first period if it looks like a title %>
-                    <% first_sentence = raw_description.split(/\.\s+/, 2) %>
-                    <% if first_sentence.length > 1 && first_sentence[0].strip.length < 80 && first_sentence[0].strip.length > 10 %>
-                      <% title = sanitize(first_sentence[0].strip, tags: %w[b strong i em], attributes: []) %>
-                      <% body = sanitize(first_sentence[1].strip, tags: %w[b strong i em br p], attributes: []) %>
-                      <h3 class="font-medium text-2xl md:text-3xl mb-4 text-bg"><%= title.html_safe %></h3>
-                      <div class="mt-4"><%= body.html_safe %></div>
-                    <% else %>
-                      <div><%= sanitize(raw_description, tags: %w[b strong i em br p], attributes: []).html_safe %></div>
-                    <% end %>
-                  <% end %>
-                <% else %>
+                <% 
+                  # Determine title: use event_title if available, otherwise extract from description
+                  title = nil
+                  description_body = nil
+                  
+                  if event['event_title'].present?
+                    title = sanitize(event['event_title'], tags: %w[b strong i em], attributes: [])
+                    description_body = event['description']&.to_s
+                  elsif event['description'].present?
+                    raw_description = event['description']
+                    # Split on first line break, <br>, or </p> tag
+                    parts = raw_description.split(/(?:\n|<br\s*\/?>|<\/p>)/i, 2)
+                    if parts.length > 1 && parts[0].strip.present?
+                      title = sanitize(parts[0].strip, tags: %w[b strong i em], attributes: [])
+                      description_body = parts[1].strip
+                    else
+                      # Try splitting on first period if it looks like a title
+                      first_sentence = raw_description.split(/\.\s+/, 2)
+                      if first_sentence.length > 1 && first_sentence[0].strip.length < 80 && first_sentence[0].strip.length > 10
+                        title = sanitize(first_sentence[0].strip, tags: %w[b strong i em], attributes: [])
+                        description_body = first_sentence[1].strip
+                      else
+                        description_body = raw_description
+                      end
+                    end
+                  end
+                %>
+                
+                <% if title.present? %>
+                  <h3 class="font-medium text-2xl md:text-3xl mb-4 text-bg"><%= title.html_safe %></h3>
+                <% end %>
+                
+                <% # Display date, time, and location under the title %>
+                <div class="font-medium text-xl md:text-2xl mb-4 text-bg">
+                  <div>Date: <%= event['date_display'].presence || '' %></div>
+                  <div>Time: <%= event['time_display'].presence || '' %></div>
+                  <div>Location: <%= event['location_display'].presence || '' %></div>
+                </div>
+                
+                <% if description_body.present? %>
+                  <% # Convert line breaks to <br> tags %>
+                  <% description_with_breaks = description_body.gsub(/\r?\n/, '<br>') %>
+                  <div class="mt-4"><%= sanitize(description_with_breaks, tags: %w[b strong i em br p], attributes: []).html_safe %></div>
+                <% elsif !event['description'].present? %>
                   <p>Event description placeholder. This is where you can add details about the <%= event['month'] %> event, including venue information, special themes, guest speakers, or any other relevant information for attendees.</p>
                 <% end %>
               </div>
@@ -99,7 +121,7 @@
           <div class="pb-6">
             <div class="font-medium text-3xl md:text-4xl flex items-center justify-between text-bg opacity-50">
               <span class="flex items-center gap-4">
-                <span class="text-xl"><%= event['month'] %> To Be Announced</span>
+                <span class="text-xl">To Be Announced</span>
               </span>
               <span class="inline-block rounded px-10 py-4 font-medium text-xl whitespace-nowrap ml-6 opacity-50 cursor-not-allowed">
                 Coming Soon
