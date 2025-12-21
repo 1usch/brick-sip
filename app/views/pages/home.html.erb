@@ -20,30 +20,45 @@
 </section>
 
 <%# Next Events Section %>
-<section id="next-events" class="min-h-screen flex items-center bg-text">
-  <div class="w-full mx-[150px]">
-    <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-20 text-center text-bg">Next Events</h2>
+<section id="next-events" class="bg-text pt-24 pb-24">
+  <div class="container mx-auto px-8 md:px-12 lg:px-[150px]">
+    <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-8 text-center text-bg">Next Events</h2>
+    <div class="mb-12 text-center">
+      <p class="text-bg/70 text-xl md:text-2xl inline-flex items-center gap-4">
+        <span>Events are first published on our socials!</span>
+        <a href="https://www.instagram.com/brickandsip.mtl/" target="_blank" class="text-bg/50 hover:text-bg transition-colors" aria-label="Instagram">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61582353837308" target="_blank" class="text-bg/50 hover:text-bg transition-colors" aria-label="Facebook">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+        </a>
+      </p>
+    </div>
     <div class="space-y-6">
       <% @events.each do |event| %>
         <% if event['announced'] %>
           <details class="pb-6">
-            <summary class="font-medium text-3xl md:text-4xl cursor-pointer list-none flex items-center justify-between text-bg">
-              <span class="flex items-center gap-4">
+            <summary class="font-medium text-3xl md:text-4xl cursor-pointer list-none flex items-center justify-between text-bg gap-4 flex-wrap">
+              <span class="flex items-center gap-4 flex-shrink-0">
                 <span class="plus-icon text-2xl">+</span>
-                <span><%= event['month'] %> - To Be Announced</span>
+                <span><%= event['month'] %></span>
               </span>
               <% if event['stripe_link'].present? %>
-                <a href="<%= event['stripe_link'] %>" target="_blank" class="inline-block bg-accent text-text hover:bg-accent/90 rounded px-10 py-4 transition-colors font-medium text-xl whitespace-nowrap ml-6" onclick="event.stopPropagation();">
+                <a href="<%= event['stripe_link'] %>" target="_blank" class="inline-block bg-accent text-text hover:bg-accent/90 rounded px-10 py-4 transition-colors font-medium text-xl whitespace-nowrap flex-shrink-0" onclick="event.stopPropagation();">
                   Get Tickets
                 </a>
               <% else %>
-                <span class="inline-block bg-accent/50 text-text rounded px-10 py-4 font-medium text-xl whitespace-nowrap ml-6 cursor-not-allowed">
+                <span class="inline-block bg-accent/50 text-text rounded px-10 py-4 font-medium text-xl whitespace-nowrap flex-shrink-0 cursor-not-allowed">
                   Get Tickets
                 </span>
               <% end %>
             </summary>
-            <div class="dropdown-content mt-8 flex gap-8 items-start">
-              <div class="flex-shrink-0 w-1/3">
+            <div class="dropdown-content mt-12 pt-8 border-t border-bg/20 flex flex-col md:flex-row gap-8 items-start">
+              <div class="flex-shrink-0 w-full md:w-1/3">
                 <% if event['image'].present? %>
                   <%= image_tag event['image'], alt: "#{event['month']} Event", class: "w-full h-auto rounded-lg" %>
                 <% else %>
@@ -52,9 +67,28 @@
                   </div>
                 <% end %>
               </div>
-              <div class="flex-1 text-bg/90 text-xl md:text-2xl leading-relaxed">
+              <div class="flex-1 text-bg/90 text-xl md:text-2xl leading-relaxed break-words overflow-wrap-anywhere">
                 <% if event['description'].present? %>
-                  <p><%= event['description'] %></p>
+                  <% raw_description = event['description'] %>
+                  <% # Split on first line break, <br>, or </p> tag %>
+                  <% parts = raw_description.split(/(?:\n|<br\s*\/?>|<\/p>)/i, 2) %>
+                  <% if parts.length > 1 && parts[0].strip.present? %>
+                    <% first_line = sanitize(parts[0].strip, tags: %w[b strong i em], attributes: []) %>
+                    <% rest = sanitize(parts[1].strip, tags: %w[b strong i em br p], attributes: []) %>
+                    <h3 class="font-medium text-2xl md:text-3xl mb-4 text-bg"><%= first_line.html_safe %></h3>
+                    <div class="mt-4"><%= rest.html_safe %></div>
+                  <% else %>
+                    <% # Try splitting on first period if it looks like a title %>
+                    <% first_sentence = raw_description.split(/\.\s+/, 2) %>
+                    <% if first_sentence.length > 1 && first_sentence[0].strip.length < 80 && first_sentence[0].strip.length > 10 %>
+                      <% title = sanitize(first_sentence[0].strip, tags: %w[b strong i em], attributes: []) %>
+                      <% body = sanitize(first_sentence[1].strip, tags: %w[b strong i em br p], attributes: []) %>
+                      <h3 class="font-medium text-2xl md:text-3xl mb-4 text-bg"><%= title.html_safe %></h3>
+                      <div class="mt-4"><%= body.html_safe %></div>
+                    <% else %>
+                      <div><%= sanitize(raw_description, tags: %w[b strong i em br p], attributes: []).html_safe %></div>
+                    <% end %>
+                  <% end %>
                 <% else %>
                   <p>Event description placeholder. This is where you can add details about the <%= event['month'] %> event, including venue information, special themes, guest speakers, or any other relevant information for attendees.</p>
                 <% end %>
@@ -65,7 +99,7 @@
           <div class="pb-6">
             <div class="font-medium text-3xl md:text-4xl flex items-center justify-between text-bg opacity-50">
               <span class="flex items-center gap-4">
-                <span><%= event['month'] %> - To Be Announced</span>
+                <span class="text-xl"><%= event['month'] %> To Be Announced</span>
               </span>
               <span class="inline-block rounded px-10 py-4 font-medium text-xl whitespace-nowrap ml-6 opacity-50 cursor-not-allowed">
                 Coming Soon
@@ -86,10 +120,14 @@
   <div class="w-1/2 relative z-10 flex items-center">
     <div class="w-full pl-[100px] pr-[100px]">
       <div class="max-w-5xl mx-auto">
-        <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-14">About</h2>
-        <p class="text-text/90 leading-relaxed text-2xl md:text-3xl">
-          Brick & Sip is an adult-only, LEGO-themed social night where creativity meets connection. Build, sip, and connect in a premium, minimal atmosphere designed for adults who love to create.
+        <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-14">The Experience</h2>
+        <p class="text-text/90 leading-[1.7] text-lg md:text-xl mb-16">
+          Brick & Sip is an adults-only social experience built around creativity and connection.
+          A first-of-its-kind evening in Montréal, subtly guided by a host and designed to spark engaging conversation and genuine connection.
         </p>
+        <blockquote class="text-text/90 leading-[1.8] text-lg md:text-xl italic border-l-4 border-text/30 pl-6">
+          "Brick & Sip is a refreshing alternative in a generation of nights out that feel increasingly repetitive."
+        </blockquote>
       </div>
     </div>
   </div>
@@ -100,37 +138,58 @@
   <div class="container mx-auto px-8 md:px-12 w-full">
     <div class="max-w-5xl mx-auto">
       <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-14 text-bg">Host a Brick & Sip Event</h2>
-      <p class="text-bg/90 leading-relaxed mb-16 text-2xl md:text-3xl">
-        Bring the Brick & Sip experience to your venue. Perfect for bars, event spaces, and unique locations looking to offer something special. We partner with venues and sponsors to create memorable adult-only social nights where creativity and connection thrive.
+      <div class="text-bg/90 leading-relaxed mb-16 text-lg md:text-xl">
+        <p class="mb-6">
+          <strong>Bring the Brick & Sip experience to your venue.</strong>
+        </p>
+        <p class="mb-6">
+          Brick & Sip transforms quiet or underused nights into high-quality social experiences that attract engaged, adult crowds and elevate the energy of your space.
+        </p>
+        <p>
+          We manage the experience end to end, from structure to hosting, so your team can focus on what they do best while guests enjoy a night that feels intentional, social, and different.
+        </p>
+      </div>
+      <%= link_to "Partner with us", contact_path, class: "inline-block bg-accent text-text hover:bg-accent/90 rounded px-10 py-3 transition-colors font-medium text-lg md:text-xl" %>
+    </div>
+  </div>
+</section>
+
+<%# Sponsor Call-to-Action Section %>
+<section class="bg-accent py-[51px]">
+  <div class="container mx-auto px-4 md:px-6 w-full">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="font-medium text-4xl md:text-5xl mb-6 text-text">Interested in Sponsoring a Brick & Sip Event?</h2>
+      <p class="text-text/90 text-xl md:text-2xl mb-8">
+        We partner with brands and venues to create memorable, adult-only social experiences.
       </p>
-      <%= link_to "Partner with us", contact_path, class: "inline-block bg-accent text-text hover:bg-accent/90 rounded px-14 py-5 transition-colors font-medium text-xl" %>
+      <%= link_to "Become a Sponsor", contact_path, class: "inline-block bg-text text-accent hover:bg-text/90 rounded-lg px-14 py-5 transition-colors font-medium text-xl" %>
     </div>
   </div>
 </section>
 
 <%# FAQ Section %>
-<section class="min-h-screen flex items-center border-t border-text/10">
+<section class="border-t border-text/10 py-[60px]">
   <div class="container mx-auto px-8 md:px-12 w-full">
     <div class="max-w-5xl mx-auto">
-      <h2 class="font-medium text-5xl md:text-6xl lg:text-7xl mb-20">FAQ</h2>
-      <div class="space-y-8">
-        <details class="border border-text/10 rounded-lg p-10 bg-text/5">
-          <summary class="font-medium text-2xl md:text-3xl cursor-pointer">What should I bring?</summary>
+      <h2 class="font-medium text-5xl md:text-6xl mb-10">FAQ</h2>
+      <div class="space-y-4">
+        <details class="border border-text/10 rounded-lg p-6 bg-text/5">
+          <summary class="font-medium text-xl md:text-2xl cursor-pointer">What should I bring?</summary>
           <p class="mt-8 text-text/90 text-2xl">Just bring yourself. All bricks are provided, will also be able to buy drinks.</p>
         </details>
         
-        <details class="border border-text/10 rounded-lg p-10 bg-text/5">
-          <summary class="font-medium text-2xl md:text-3xl cursor-pointer">Is there an age requirement?</summary>
+        <details class="border border-text/10 rounded-lg p-6 bg-text/5">
+          <summary class="font-medium text-xl md:text-2xl cursor-pointer">Is there an age requirement?</summary>
           <p class="mt-8 text-text/90 text-2xl">Yes, Brick & Sip is an adult-only event. All attendees must be 18 or older.</p>
         </details>
         
-        <details class="border border-text/10 rounded-lg p-10 bg-text/5">
-          <summary class="font-medium text-2xl md:text-3xl cursor-pointer">Do I need to buy tickets in advance?</summary>
+        <details class="border border-text/10 rounded-lg p-6 bg-text/5">
+          <summary class="font-medium text-xl md:text-2xl cursor-pointer">Do I need to buy tickets in advance?</summary>
           <p class="mt-8 text-text/90 text-2xl">Yes, you should purchase tickets in advance as events often sell out. Walk-ins are welcome based on availability only.</p>
         </details>
         
-        <details class="border border-text/10 rounded-lg p-10 bg-text/5">
-          <summary class="font-medium text-2xl md:text-3xl cursor-pointer">Can I refund my ticket?</summary>
+        <details class="border border-text/10 rounded-lg p-6 bg-text/5">
+          <summary class="font-medium text-xl md:text-2xl cursor-pointer">Can I refund my ticket?</summary>
           <p class="mt-8 text-text/90 text-2xl">Yes, up until 72 hours before the event.</p>
         </details>
       </div>
